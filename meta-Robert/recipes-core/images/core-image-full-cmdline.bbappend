@@ -12,6 +12,9 @@ IMAGE_INSTALL:append = "    \
     plant-light-backend     \
     bcm2711-pwm             \
     bcm2711-pwm-overlay     \
+    bcm2711-spi-overlay     \
+    mcp3201-control-lib     \
+    mcp3201-control-app     \
     pwm-control-lib         \
     pwm-control-native-app  \
 "
