@@ -1,0 +1,15 @@
+[Unit]
+Description=Load BCM2711 PWM Device Tree Overlay
+After=local-fs.target
+Before=multi-user.target
+ConditionPathExists=/sys/kernel/config/device-tree/overlays
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'mkdir -p /sys/kernel/config/device-tree/overlays/bcm2711-pwm && cat /etc/overlays/bcm2711-pwm-overlay.dtbo > /sys/kernel/config/device-tree/overlays/bcm2711-pwm/dtbo'
+RemainAfterExit=yes
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
