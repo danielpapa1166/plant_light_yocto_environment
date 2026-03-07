@@ -1,0 +1,26 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+    compatible = "brcm,bcm2711";
+    
+    fragment@0 {
+        target = <&spi0>;
+        __overlay__ {
+            pinctrl-names = "default";
+            pinctrl-0 = <&spi0_pins>;
+            status = "okay";
+        };
+    };
+    
+    fragment@1 {
+        target = <&gpio>;
+        __overlay__ {
+            spi0_pins: spi0_pins {
+                brcm,pins = <7 8 9 10 11>;
+                brcm,function = <4 4 4 4 4>;  /* ALT0 = 4 */
+                brcm,pull = <0 2 2 0 0>;      /* No pull, pull-down, pull-down, no pull, no pull */
+            };
+        };
+    };
+};

@@ -1,0 +1,15 @@
+[Unit]
+Description=Apply BCM2711 SPI Device Tree Overlay
+After=multi-user.target
+Requires=overlayfs.target
+ConditionPathExists=/sys/kernel/config/device-tree/overlays
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'mkdir -p /sys/kernel/config/device-tree/overlays/bcm2711-spi && cat /etc/overlays/bcm2711-spi-overlay.dtbo > /sys/kernel/config/device-tree/overlays/bcm2711-spi/dtbo'
+RemainAfterExit=yes
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
