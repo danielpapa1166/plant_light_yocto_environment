@@ -3,7 +3,10 @@ LICENSE = "CLOSED"
 
 DEPENDS = "dtc-native"
 
-SRC_URI = "file://bcm2711-pwm-overlay.dts"
+inherit systemd
+
+SRC_URI = "file://bcm2711-pwm-overlay.dts \
+           file://load-pwm-overlay.service"
 
 S = "${WORKDIR}"
 
@@ -14,9 +17,20 @@ do_compile() {
 }
 
 do_install() {
-    mkdir -p ${D}/boot/overlays
+    # Install the compiled device tree overlay
+    mkdir -p ${D}/etc/overlays
     install -m 0644 bcm2711-pwm-overlay.dtbo \
-        ${D}/boot/overlays/
+        ${D}/etc/overlays/
+    
+    # Install systemd service to auto-load the overlay at boot
+    mkdir -p ${D}${systemd_unitdir}/system
+    install -m 0644 load-pwm-overlay.service \
+        ${D}${systemd_unitdir}/system/
 }
 
-FILES:${PN} += "/boot/overlays/bcm2711-pwm-overlay.dtbo"
+FILES:${PN} += "/etc/overlays/bcm2711-pwm-overlay.dtbo"
+FILES:${PN} += "${systemd_unitdir}/system/load-pwm-overlay.service"
+
+# Systemd service configuration
+SYSTEMD_SERVICE:${PN} = "load-pwm-overlay.service"
+SYSTEMD_AUTO_ENABLE:${PN} = "enable"
